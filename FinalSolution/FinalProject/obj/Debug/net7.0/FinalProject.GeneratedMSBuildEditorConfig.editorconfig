@@ -16,12 +16,20 @@ build_property.GenerateRazorMetadataSourceChecksumAttributes =
 build_property.MSBuildProjectDirectory = C:\Users\Bryce\Desktop\WOU\Year2\Term2\CS366\final-project-bcoverdale22\FinalSolution\FinalProject
 build_property._RazorSourceGeneratorDebug = 
 
+[C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/Generator/Generator.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2VuZXJhdG9yXEdlbmVyYXRvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/Home/Guidelines.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxHdWlkZWxpbmVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/Home/Privacy.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+[C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/PasswordManager/PasswordManager.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFzc3dvcmRNYW5hZ2VyXFBhc3N3b3JkTWFuYWdlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Bryce/Desktop/WOU/Year2/Term2/CS366/final-project-bcoverdale22/FinalSolution/FinalProject/Views/Shared/Error.cshtml]

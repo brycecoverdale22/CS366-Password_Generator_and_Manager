@@ -16,18 +16,18 @@ public class GeneratorController : Controller
 
     public IActionResult Generator(string words, int passwordLength, bool includeExclamation,
                             bool includeQuestion, bool includeAtSymbol, bool includePound,
-                            bool includeDollarSign, bool includePercent, bool includeAndSymbol,
+                            bool includeDollarSign, bool includePercent, bool includeCaret, bool includeAndSymbol,
                             bool includeAsterisk, bool includeParenthsis, bool includeBrackets,
-                            bool includeDash, bool includePeriod, bool includeColon, bool includeSemiColon)
+                            bool includeDash, bool includeUnderscore, bool includeEquals, bool includePlus, bool includeComma, bool includePeriod, bool includeColon, bool includeSemiColon)
     {
         Generate Generated = null;
         if (!string.IsNullOrEmpty(words))
         {
         Generated = new Generate(words, passwordLength, includeExclamation,
                             includeQuestion, includeAtSymbol, includePound,
-                            includeDollarSign, includePercent, includeAndSymbol,
+                            includeDollarSign, includePercent, includeCaret, includeAndSymbol,
                             includeAsterisk, includeParenthsis, includeBrackets,
-                            includeDash, includePeriod, includeColon, includeSemiColon);
+                            includeDash, includeUnderscore, includeEquals, includePlus, includeComma,includePeriod, includeColon, includeSemiColon);
         return View(Generated);
         }
         else

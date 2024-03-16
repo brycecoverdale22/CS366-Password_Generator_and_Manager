@@ -44,7 +44,7 @@ generated passwords are both highly secure and customizable to the user's prefer
                     <div class="col my-2">
                         <h2>Please enter words separated by a space:
                         <input type="text" class="words-input form-control col-sm-8" placeholder="The quick brown fox jumps over the lazy dog" name="Words" pattern="^([a-zA-Z]+\s?)+$" title="Please enter words separated by a single space. Only alphabetic characters are allowed." required></h2>
-                        <h4>(Any extra words past the password length will be removed)</h4>
+                        <h4>(Any extra words past 2 less than the password length will be removed)</h4>
                         
                     </div>
                     <div class="col-sm-2"></div>
@@ -84,6 +84,11 @@ generated passwords are both highly secure and customizable to the user's prefer
                             <label class="form-check-label" for="Percent"> % </label>
                         </div>
                         <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" name="includeCaret" value="true"
+                                id="Caret" checked>
+                            <label class="form-check-label" for="Caret"> ^ </label>
+                        </div>
+                        <div class="form-check form-check-inline">
                             <input type="checkbox" class="form-check-input" name="includeAndSymbol" value="true"
                                 id="AndSymbol" checked>
                             <label class="form-check-label" for="AndSymbol"> & </label>
@@ -107,6 +112,26 @@ generated passwords are both highly secure and customizable to the user's prefer
                             <input type="checkbox" class="form-check-input" name="includeDash" value="true" id="Dash"
                                 checked>
                             <label class="form-check-label" for="Dash"> - </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" name="includeUnderscore" value="true" id="Underscore"
+                                checked>
+                            <label class="form-check-label" for="Underscore"> _ </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" name="includeEquals" value="true" id="Equals"
+                                checked>
+                            <label class="form-check-label" for="Equals"> = </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" name="includePlus" value="true" id="Plus"
+                                checked>
+                            <label class="form-check-label" for="Plus"> + </label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" name="includeComma" value="true" id="Comma"
+                                checked>
+                            <label class="form-check-label" for="Comma"> , </label>
                         </div>
                         <div class="form-check form-check-inline">
                             <input type="checkbox" class="form-check-input" name="includePeriod" value="true"

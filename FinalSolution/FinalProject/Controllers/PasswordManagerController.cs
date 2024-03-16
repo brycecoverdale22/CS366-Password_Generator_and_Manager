@@ -13,7 +13,7 @@ public class PasswordManagerController : Controller
         _logger = logger;
     }
 
-    public IActionResult Index()
+    public IActionResult PasswordManager()
     {
         return View();
     }

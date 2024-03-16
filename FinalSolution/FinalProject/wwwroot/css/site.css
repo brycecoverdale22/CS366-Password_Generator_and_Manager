@@ -19,4 +19,33 @@ html {
 
 body {
   margin-bottom: 60px;
+  background-color: rgba(87, 173, 191, 0.75);
+  padding-top: 80px;
+  
+}
+nav {
+  color: white;
+}
+button[type="submit"] {
+  margin-top: 20px;
+ }
+.radio-input {
+  font-size: 50px;
+}
+.offcanvas {
+  background-color: darkslategray;
+  color: white;
+}
+.symbol-checkbox {
+  margin-top: 20px;
+}
+.input-section {
+  
+}
+.title {
+  font-weight: bold;
+}
+.words-input {
+  margin-top: 10px;
+  font-size: 28px;
 }

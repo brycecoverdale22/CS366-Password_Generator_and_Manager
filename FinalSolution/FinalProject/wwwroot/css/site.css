@@ -49,3 +49,9 @@ button[type="submit"] {
   margin-top: 10px;
   font-size: 28px;
 }
+.radio-input {
+  font-size: 30px;
+}
+.account-info {
+  border: solid black 2px;
+}

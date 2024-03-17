@@ -27,27 +27,54 @@ public class PasswordManagerController : Controller
             {
                 for (int i = 0; i < pM.NumOfPasswords; i++)
                 {
-                    pM.PasswordList.Add(new Password());
+                    pM.PasswordList.Add(new Account());
                 }
             }
 
             if (pM.Preference == 1)
             {
-                Debug.WriteLine($"Account: {pM.PasswordList[1].Account}");
-                Debug.WriteLine($"PasswordString: {pM.PasswordList[1].PasswordString}");
+
+                
+                Debug.WriteLine($"PasswordList length: {pM.PasswordList.Count}");
+                Debug.WriteLine($"Account: {pM.PasswordList[0].AccountName}");
+                Debug.WriteLine($"PasswordString: {pM.PasswordList[0].PasswordString}");
+                pM.IsPasswordEntered = true;
+                if (!string.IsNullOrEmpty(pM.PasswordList[0].AccountName))
+                {
+                    pM.IsPasswordGenerated = true;
+                }
             }
             if (pM.Preference == 2)
             {
-                Debug.WriteLine($"Account: {pM.PasswordList[0].Account}");
-                Debug.WriteLine($"PasswordGeneratorString: {pM.PasswordList[0].PasswordGeneratorString}");
-                Debug.WriteLine($"PasswordLength: {pM.PasswordList[0].PasswordLength}");
+
+                if (!string.IsNullOrEmpty(pM.PasswordList[0].AccountName))
+                {
+                    foreach (var account in pM.PasswordList)
+                    {
+                        // Debug.WriteLine($"Password Generator String for account {account.AccountName}: {account.PasswordGeneratorString}");
+                        Generate newPassword = new Generate(account.PasswordGeneratorString, account.PasswordLength);
+                        account.PasswordString = newPassword.Password;
+                        // Debug.WriteLine($"Password String for account {account.AccountName}: {account.PasswordString}");
+                    }
+                    pM.IsPasswordGenerated = true;
+                }
             }
             if (pM.Preference == 3)
             {
-                Debug.WriteLine(pM.PasswordList[0].Account);
+                if (!string.IsNullOrEmpty(pM.PasswordList[0].AccountName))
+                {
+                    foreach (var account in pM.PasswordList)
+                    {
+                        
+                        Generate newPassword = new Generate(16);
+                        account.PasswordString = newPassword.Password;
+                        // Debug.WriteLine($"Password String for account {account.AccountName}: {account.PasswordString}");
+                    }
+                    pM.IsPasswordGenerated = true;
+                }
             }
-            Debug.WriteLine($"Preference: {pM.Preference}");
-            Debug.WriteLine($"NumOfPasswords:{pM.NumOfPasswords}");
+            Debug.WriteLine($"{pM.IsPasswordGenerated}");
+            Debug.WriteLine($"preference: {pM.Preference}");
             return View(pM);
         }
         else

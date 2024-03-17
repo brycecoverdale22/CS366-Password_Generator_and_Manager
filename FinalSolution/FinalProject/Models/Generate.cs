@@ -17,50 +17,77 @@ namespace FinalProject.Models
         public string IncludeOthers { get; set; } = "";
         public List<string> SymbolList { get; set; } = new List<string>();
 
-        public bool IncludeExclamation { get; set; } = false;
+        public bool IncludeExclamation { get; set; } = true;
 
-        public bool IncludeQuestion { get; set; } = false;
+        public bool IncludeQuestion { get; set; } = true;
 
-        public bool IncludeAtSymbol { get; set; } = false;
+        public bool IncludeAtSymbol { get; set; } = true;
 
-        public bool IncludePound { get; set; } = false;
+        public bool IncludePound { get; set; } = true;
 
-        public bool IncludeDollarSign { get; set; } = false;
+        public bool IncludeDollarSign { get; set; } = true;
 
-        public bool IncludePercent { get; set; } = false;
+        public bool IncludePercent { get; set; } = true;
 
-        public bool IncludeCaret { get; set; } = false;
+        public bool IncludeCaret { get; set; } = true;
 
-        public bool IncludeAndSymbol { get; set; } = false;
+        public bool IncludeAndSymbol { get; set; } = true;
 
-        public bool IncludeAsterisk { get; set; } = false;
+        public bool IncludeAsterisk { get; set; } = true;
 
-        public bool IncludeParenthesis { get; set; } = false;
+        public bool IncludeParenthesis { get; set; } = true;
 
-        public bool IncludeBrackets { get; set; } = false;
+        public bool IncludeBrackets { get; set; } = true;
 
-        public bool IncludeDash { get; set; } = false;
+        public bool IncludeDash { get; set; } = true;
 
-        public bool IncludeUnderscore { get; set;}
+        public bool IncludeUnderscore { get; set; } = true;
 
-        public bool IncludeEquals { get; set; }
+        public bool IncludeEquals { get; set; } = true;
 
-        public bool IncludePlus { get; set; }
+        public bool IncludePlus { get; set; } = true;
 
-        public bool IncludeComma { get; set; }
+        public bool IncludeComma { get; set; } = true;
 
-        public bool IncludePeriod { get; set; } = false;
+        public bool IncludePeriod { get; set; } = true;
 
-        public bool IncludeColon { get; set; } = false;
+        public bool IncludeColon { get; set; } = true;
 
-        public bool IncludeSemiColon { get; set; } = false;
+        public bool IncludeSemiColon { get; set; } = true;
 
         public string? Password { get; set; } = "";
 
         public Random random = new Random();
 
+        public Generate(int passwordLength)
+        {
+            PasswordLength = passwordLength;
+            string alphabet = "abcdefghijklmnopqrstuvwxyz";
+            string lowercase = alphabet[random.Next(0, 26)].ToString();
+            string uppercase = alphabet[random.Next(0, 26)].ToString().ToUpper();
+            if (random.Next(2) == 1)
+            {
+                Words = lowercase + " " + uppercase;
+            }
+            else
+            {
+                Words = uppercase + " " + lowercase;
+            }
+            IncludeOthers = AllowedCharacters() + alphabet;
+            Password = "";
+            Password = GeneratePassword();
+            // Password.Insert(random.Next(Password.Length), lowercase);
+            // Password.Insert(random.Next(Password.Length), uppercase);
+        }
+        public Generate(string words, int passwordLength)
+        {
 
-
+            Words = words;
+            PasswordLength = passwordLength;
+            IncludeOthers = AllowedCharacters();
+            Password = "";
+            Password = GeneratePassword();
+        }
         public Generate(string words, int passwordLength, bool includeExclamation,
                             bool includeQuestion, bool includeAtSymbol, bool includePound,
                             bool includeDollarSign, bool includePercent, bool includeCaret, bool includeAndSymbol,
@@ -90,6 +117,7 @@ namespace FinalProject.Models
             IncludeColon = includeColon;
             IncludeSemiColon = includeSemiColon;
             IncludeOthers = AllowedCharacters();
+            Password = "";
             Password = GeneratePassword();
             // CheckPassword();
 
@@ -122,7 +150,7 @@ namespace FinalProject.Models
         public string GeneratePassword()
         {
 
-            Password = "";
+
             string numbers = "0123456789";
             string characters = numbers + IncludeOthers;
             string[] SplitWords = Words.Split(' ');
@@ -150,7 +178,7 @@ namespace FinalProject.Models
             {
                 Password = Password.Insert(random.Next(Password.Length), IncludeOthers[random.Next(IncludeOthers.Length)].ToString());
             }
-            
+
             while (Password.Length < PasswordLength)
             {
                 char randomCharacter = characters[random.Next(characters.Length)];

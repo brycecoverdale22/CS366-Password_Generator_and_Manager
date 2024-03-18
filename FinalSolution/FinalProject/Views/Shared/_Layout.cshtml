@@ -11,53 +11,84 @@
 </head>
 
 <body>
-    <header>
-        <nav class="navbar  navbar-dark bg-body-tertiary navbar-expand-lg fixed-top bg-dark">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#">PassMan</a></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
-                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
-                    aria-labelledby="offcanvasNavbarLabel">
-                    <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">PassMan</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body">
-                        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-                            <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Home"
-                                    asp-action="Index">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Home"
+    @* <header>
+    <nav class="navbar navbar-dark bg-body-tertiary navbar-expand-lg fixed-top bg-dark">
+    <div class="container-fluid">
+    <a class="navbar-brand" href="#">PassMan</a></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+    aria-labelledby="offcanvasNavbarLabel">
+    <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">PassMan</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+    <li class="nav-item">
+    <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link" asp-area="" asp-controller="Home"
+    asp-action="Guidelines">Guidelines</a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link" asp-area="" asp-controller="Generator"
+    asp-action="Generator">Password Generator</a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link" asp-area="" asp-controller="PasswordManager"
+    asp-action="PasswordManager">Password Manager</a>
+    </li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </nav>
+    </header> *@
+    <button class="btn btn-secondary toggle-sidebar shadow-sm">Hide</button> 
+    <div class="sidebar vh-100 text-end" id="sidebar"> <!-- Easily navigable and unique nav bar styling, uses jquery -->
+        <div class="container-fluid">
+            <div class="sidebar-row row">
+                <div class="col">
+                        <div class="row sidebar-nav position-relative">
+                            <div class="col my-2">
+                                <a class="stretched-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </div>
+                        </div>
+                        <div class="row sidebar-nav position-relative">
+                            <div class="col my-2">
+                                <a class="stretched-link" asp-area="" asp-controller="Home"
                                     asp-action="Guidelines">Guidelines</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="Generator"
-                                    asp-action="Generator">Password Generator</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" asp-area="" asp-controller="PasswordManager"
+                            </div>
+                        </div>
+                        <div class="row sidebar-nav position-relative">
+                            <div class="col my-2">
+                                <a class="stretched-link sidebar-nav-item" asp-area="" asp-controller="Generator"
+                                    asp-action="Generator">Password
+                                    Generator</a>
+                            </div>
+                        </div>
+                        <div class="row sidebar-nav position-relative">
+                            <div class="col my-2 ">
+                                <a class="stretched-link" asp-area="" asp-controller="PasswordManager"
                                     asp-action="PasswordManager">Password Manager</a>
-                            </li>
-                        </ul>
-                    </div>
+                            </div>
+                        </div>
                 </div>
             </div>
-        </nav>
-    </header>
+        </div>
+    </div>
     <div class="container-fluid">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
 
-    </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

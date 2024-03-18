@@ -1,0 +1,67 @@
+[33mcommit 1c67aa478abb29af52a93314b668530dcb34dcd5[m[33m ([m[1;36mHEAD -> [m[1;32mmanager[m[33m)[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Sat Mar 16 21:50:48 2024 -0700
+
+    changed password.cs and included password names to account. all 3 radios direct properly to their appropriate input boxes for password generation. Previous inputs for forms disappear when they are meant to. need to add space for domain name still. Outputs for passwords are appearing, but without styling or formatting. some checking for null values still needs to be added.
+
+[33mcommit ced95ba9759e1fe3c59e8907a6f3b17290b7c237[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Sat Mar 16 17:46:54 2024 -0700
+
+    Added password.cs and it's properties. PasswordManager properties and parameterless constructor added. View is built for 2/3 parts of the form. Only 1 section is visible at a time. After choosing how many accounts will be managed, as well as the preference for how passwords are added, Input for account info is taken from user and binds itself to objects within a list in the PasswordManager model. Uses Post. Still need to add the generation of passwords for the accounts and displaying the accounts and passwords to the view
+
+[33mcommit 4b792c546e7fcba9645c4068406c9fcde598324b[m[33m ([m[1;32mmain[m[33m)[m
+Merge: 2eb0a29 7e7222a
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Sat Mar 16 12:19:48 2024 -0700
+
+    Merge branch 'generator'
+    Merging generator functionality into main branch
+
+[33mcommit 2eb0a2990df02c26287ede3862a166c4d89e3d69[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Sat Mar 16 12:19:33 2024 -0700
+
+    commit before first merge
+
+[33mcommit 7e7222ad2539b26f1d8d2e6980eefe196dcd702b[m[33m ([m[1;32mgenerator[m[33m)[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Sat Mar 16 12:17:27 2024 -0700
+
+    altered GeneratePassword slightly to guarentee at least 1 number and symbol if at least 1 symbol is selected. added ^_=+, to list of option symbols. fixed crash if no symbols are selected. Generator functionality finished.
+
+[33mcommit a220119799f6f6ad7f68f36522bd3bba3d1ee73f[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Fri Mar 15 22:08:58 2024 -0700
+
+    added all Properties to Generate model, along with constructor, AllowedCharacters(), GeneratePassword(), and CheckPassword(). View has all matching inputs, and is positioned properly. GeneratorController is properly constructing an instance of the Generate class, which properly generates a password. Output is generating properly on submit, but regex is still being worked on to assure a password with at least: 1 uppercase, 1 lowercase, 1 number, and a symbol
+
+[33mcommit 12a8c649cbf3879a7ca36ebe57a566ef4e363dd3[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Thu Mar 14 20:41:48 2024 -0700
+
+    Creation of Generator and PasswordManager in the view, models and controllers. Adjusted privacy.cshtml to Guidelines.cshtml
+
+[33mcommit 7b2f1b6e2cc170dc195b843d37647f6be878c48a[m
+Author: brycecoverdale22 <bcoverdale22@wou.edu>
+Date:   Thu Mar 14 20:28:02 2024 -0700
+
+    Inital commit after branching
+
+[33mcommit 162d2e6077affca83b2ca9ad0b218362fe020154[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Fri Mar 15 03:02:18 2024 +0000
+
+    add deadline
+
+[33mcommit 5f7755c20a694a1891e1c9dd1f1f99ce60368e47[m
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Fri Mar 15 03:02:16 2024 +0000
+
+    Setting up GitHub Classroom Feedback
+
+[33mcommit 59316a1709bfab748a176a1e66b19c0e3629684b[m[33m ([m[1;31morigin/feedback[m[33m)[m
+Author: github-classroom[bot] <66690702+github-classroom[bot]@users.noreply.github.com>
+Date:   Fri Mar 15 03:02:16 2024 +0000
+
+    GitHub Classroom Feedback

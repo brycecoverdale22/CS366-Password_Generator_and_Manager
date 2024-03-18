@@ -5,6 +5,30 @@
       "PackagePath": "staticwebassets\\FinalProject.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\asterisk-sign-icon.svg",
+      "PackagePath": "staticwebassets\\Img\\asterisk-sign-icon.svg"
+    },
+    {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\key-icon.svg",
+      "PackagePath": "staticwebassets\\Img\\key-icon.svg"
+    },
+    {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\layered-steps-haikei.png",
+      "PackagePath": "staticwebassets\\Img\\layered-steps-haikei.png"
+    },
+    {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\layered-steps-haikei.svg",
+      "PackagePath": "staticwebassets\\Img\\layered-steps-haikei.svg"
+    },
+    {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\layered-steps-haikei2.svg",
+      "PackagePath": "staticwebassets\\Img\\layered-steps-haikei2.svg"
+    },
+    {
+      "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\Img\\shield-lock-line-icon.png",
+      "PackagePath": "staticwebassets\\Img\\shield-lock-line-icon.png"
+    },
+    {
       "Id": "C:\\Users\\Bryce\\Desktop\\WOU\\Year2\\Term2\\CS366\\final-project-bcoverdale22\\FinalSolution\\FinalProject\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },

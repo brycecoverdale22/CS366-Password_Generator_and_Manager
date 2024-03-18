@@ -16,19 +16,59 @@ html {
   position: relative;
   min-height: 100%;
 }
+a {
+  color: white;
+  text-decoration: none;
+}
+.sidebar-nav:hover {
 
+  background-color: #214166
+}
+input[type="text"], input[type="number"]{
+  width: 50% !important;
+}
+input[type="number"] {
+  width: 25%;
+}
+.sidebar-nav a:hover {
+  color: inherit;
+  text-decoration: none;
+}
 body {
   margin-bottom: 60px;
-  background-color: rgba(87, 173, 191, 0.75);
-  padding-top: 80px;
+  /* background-image: linear-gradient(to right, #6096ba 0%, #6096ba 15%, #a3cef1 15%, rgb(163, 206, 241) 85%, rgb(96, 150, 186) 85%, rgb(96, 150, 186) 100%); */
+  /* background-color: rgba(87, 173, 191, 0.75); */
+  background-image: url("../img/layered-steps-haikei.svg"), url("../img/layered-steps-haikei2.svg");
+  background-position: left top, right bottom;
+
+  background-size: cover;
+  padding-bottom: 200px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  z-index: 0;
+  display: flex;
+  position: relative;
+  
   
 }
 nav {
   color: white;
 }
+input[type="checkbox"] {
+  
+  width: 25px;
+  height: 25px;
+}
 button[type="submit"] {
   margin-top: 20px;
- }
+  font-size: 30px;
+  border-radius: 10%
+}
+
+.body-start {
+  margin-top: 5px;
+  padding-top: 50px;
+  color: black;
+}
 .radio-input {
   font-size: 50px;
 }
@@ -39,13 +79,105 @@ button[type="submit"] {
 .symbol-checkbox {
   margin-top: 20px;
 }
-.input-section {
-  
-}
 .title {
   font-weight: bold;
 }
 .words-input {
   margin-top: 10px;
   font-size: 28px;
+}
+.radio-input {
+  font-size: 30px;
+}
+.account-info {
+  border: solid black 2px;
+  background-color: #6096ba;
+}
+.radio-input-label {
+  font-size: 25px;
+}
+.form-check-label {
+  font-size: 25px;
+
+}
+.password-card {
+  width: 30rem;
+  margin-bottom: 100px;
+}
+.include-card {
+  width: 60rem;
+  
+}
+.generate-submit {
+  border: solid black 2px;
+}
+.text-muted {
+  font-size: 22px;
+}
+.last-guideline-card {
+  width: 50rem;
+}
+.brand-icon {
+  width: auto;
+  height: 80px;;
+  padding-right: 20px;
+  
+}
+.asterisk-icon {
+  width: 60px;
+}
+.custom-select {
+  font-size: 30px;
+}
+.hidden-password {
+  border: none;
+  background-color: transparent;
+  pointer-events: none;
+}
+.sidebar-row {
+  margin-top: 50;
+}
+.toggle-sidebar {
+  position: fixed;
+  margin-left: 15%;
+  font-size: 25px;
+  border: solid black 1px;
+  z-index: 10;
+  
+}
+.sidebar-nav {
+  border: solid #0c1d30 3px;
+}
+#sidebar {
+  width: 15%;
+  height: 100%;
+  
+  background-color: #274C77;
+  margin-top: 0;
+  padding-top: 0;
+  z-index: 2;
+  position: fixed;
+  font-size: 22px;
+  border: solid black 2px;
+}
+.box-2 {
+  background-color: white;
+}
+.key-icon {
+  width: 20px;
+}
+.password-input-box {
+  width: 50%;
+}
+.muted-text {
+  color: grey;
+}
+.generator-link {
+  font-size: 30px;
+}
+.redirect-button {
+  width: 200px;
+  height: 75px;
+  font-size: 20px;
+  border: solid black 2px;
 }

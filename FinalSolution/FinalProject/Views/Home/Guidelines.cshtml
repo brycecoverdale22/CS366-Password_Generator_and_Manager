@@ -2,6 +2,81 @@
     ViewData["Title"] = "Guidelines";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Guidelines</h1>
+<div class="body-start container-fluid vh-100">
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col">
+            <div class="row">
+                <div class="col">
+                    <h1 class="display-4 text-center fw-bold">Secure Password Guidelines</h1>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 my-4 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="fw-bold">Length</h2>
+                        </div>
+                        <div class="card-body">
+                            <h3>Ensure your passwords are at least 12 characters long. Longer passwords, such as passwords of length 16 or more, provide increased security against brute-force attackers.</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 my-4 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="fw-bold">Complexity</h2> 
+                        </div>
+                        <div class="card-body">
+                            <h3>Use a combination of uppercase letters, lowercase letters, numbers, and special characters in your passwords. This complexity makes them harder to guess or crack.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 my-4 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="fw-bold">Avoid Dictionary Words: </h2>
+                        </div>
+                        <div class="card-body">
+                            <h3>Steer clear of using common dictionary words or easily guessable phrases in your passwords. Dictionary attacks target such passwords first.</h3>
+                            <h4 class="">Instead, consider using a mnemonic device to create a memorable yet complex password. Mnemonic devices involve creating a passphrase using the first letters of a sentence or phrase, combined with numbers and special characters for added security.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 my-4 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="fw-bold">Uniqueness</h2>
+                        </div>
+                        <div class="card-body">
+                            <h3>Assign a unique password to each of your accounts. Avoid using the same password across multiple accounts to mitigate the risk of widespread compromise.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="col my-4 mx-auto">
+                    <div class="card last-guideline-card mx-auto text-center">
+                        <div class="card-header">
+                            <h2 class="fw-bold">Randomness</h2>
+                        </div>
+                        <div class="card-body generator-link">
+                            <h3>Generate passwords randomly rather than using predictable patterns or sequences. Passwords created with randomness are more resistant to automated attacks.</h3>
+                            <h4 class="card-text font-italic">
+                                Visit our password generator for assistance in generating secure passwords.
+                            </h4>
+                            <a class="btn btn-primary redirect-button" asp-area="" asp-controller="Generator"
+                                    asp-action="Generator">Our Password Generator</a>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
 </div>

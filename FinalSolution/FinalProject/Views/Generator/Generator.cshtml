@@ -11,163 +11,273 @@ included in the password, further enhancing its complexity and customization. Nu
 throughout the password, ensuring robust security against brute-force attacks. This innovative method ensures that
 generated passwords are both highly secure and customizable to the user's preferences.</h4>
 </div> *@
-<div class="container-fluid vh-100 input-section">
-    <div class="row">
+<div class="body-start container-fluid vh-100 input-section">
+    <div class="row gx-5 my-5">
         <div class="col-sm-2"></div>
-        <div class="col text-center title my-2">
-            <h1 class="display-4">Generate a new secure password</h1>
-            <h4>Our password generator extracts the initial letters from user input, randomizing their capitalization
-                for variability. Users can select specific symbols to be included, and numbers are
-                distributed randomly throughout, bolstering security against brute-force attacks. This method ensures a
-                strong password.</h4>
-        </div>
-        <div class="col-sm-2"></div>
-    </div>
-    <form asp-action="Generator" asp-controller="Generator" method="get">
-        <div class="row">
-            <div class="col">
-                <div class="row">
-                    <div class="col-sm-2"></div>
-                    <div class="col my-2">
-                        <h2>Password Length: <select name="PasswordLength" id="PasswordLength">
-                                @for (int i = 8; i <= 128; i++)
-                                {
-                                    <option>@i</option>
-                                }
-                            </select>
-                        </h2>
-                    </div>
-                    <div class="col-sm-2"></div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2"></div>
-                    <div class="col my-2">
-                        <h2>Please enter words separated by a space:
-                        <input type="text" class="words-input form-control col-sm-8" placeholder="The quick brown fox jumps over the lazy dog" name="Words" pattern="^([a-zA-Z]+\s?)+$" title="Please enter words separated by a single space. Only alphabetic characters are allowed." required></h2>
-                        <h4>(Any extra words past 2 less than the password length will be removed)</h4>
-                        
-                    </div>
-                    <div class="col-sm-2"></div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2"></div>
-                    <div class="col symbol-checkbox text-center">
-                        <h4>Can include: </h4>
-                        <div class="form-check form-check-inline my-2">
-                            <input type="checkbox" class="form-check-input" name="includeExclamation" value="true"
-                                id="Exclamation" checked>
-                            <label class="form-check-label" for="Exclamation"> ! </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeQuestion" value="true"
-                                id="Question" checked>
-                            <label class="form-check-label" for="Question"> ? </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeAtSymbol" value="true"
-                                id="AtSymbol" checked>
-                            <label class="form-check-label" for="AtSymbol"> @($"@") </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includePound" value="true" id="Pound"
-                                checked>
-                            <label class="form-check-label" for="Pound"> # </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeDollarSign" value="true"
-                                id="DollarSign" checked>
-                            <label class="form-check-label" for="DollarSign"> $ </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includePercent" value="true"
-                                id="Percent" checked>
-                            <label class="form-check-label" for="Percent"> % </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeCaret" value="true"
-                                id="Caret" checked>
-                            <label class="form-check-label" for="Caret"> ^ </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeAndSymbol" value="true"
-                                id="AndSymbol" checked>
-                            <label class="form-check-label" for="AndSymbol"> & </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeAsterisk" value="true"
-                                id="Asterisk" checked>
-                            <label class="form-check-label" for="Asterisk"> * </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeParenthesis" value="true"
-                                id="Parenthesis" checked>
-                            <label class="form-check-label" for="Parenthesis">( )</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeBrackets" value="true"
-                                id="Brackets" checked>
-                            <label class="form-check-label" for="Brackets">[ ]</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeDash" value="true" id="Dash"
-                                checked>
-                            <label class="form-check-label" for="Dash"> - </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeUnderscore" value="true" id="Underscore"
-                                checked>
-                            <label class="form-check-label" for="Underscore"> _ </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeEquals" value="true" id="Equals"
-                                checked>
-                            <label class="form-check-label" for="Equals"> = </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includePlus" value="true" id="Plus"
-                                checked>
-                            <label class="form-check-label" for="Plus"> + </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeComma" value="true" id="Comma"
-                                checked>
-                            <label class="form-check-label" for="Comma"> , </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includePeriod" value="true"
-                                id="Period" checked>
-                            <label class="form-check-label" for="Period"> . </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeColon" value="true" id="Colon"
-                                checked>
-                            <label class="form-check-label" for="Colon"> : </label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input type="checkbox" class="form-check-input" name="includeSemiColon" value="true"
-                                id="SemiColon" checked>
-                            <label class="form-check-label" for="SemiColon"> ; </label>
-                        </div>
-                    </div>
-                    <div class="col-sm-2"></div>
-                </div>
-                <div class="row">
-                    <div class="col d-flex justify-content-center text-center my-2">
-                        <button type="submit" class="form-submit btn btn-secondary border">Generate</button>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2"> </div>
-                    <div class="col my-2">
-                        @if (Model != null)
-                        {
-                            <h1>Generated Password: @Model.Password </h1>
-                        }
-                    </div>
-                    <div class="col-sm-2"> </div>
+        <div class="col col-md-8 text-center title my-2">
+            <div class="row">
+                <div class="col">
+                    <img class="asterisk-icon img-fluid" src="~/Img/asterisk-sign-icon.svg" alt="Asterisk above title">
+                    <img class="asterisk-icon img-fluid" src="~/Img/asterisk-sign-icon.svg" alt="Asterisk above title">
+                    <img class="asterisk-icon img-fluid" src="~/Img/asterisk-sign-icon.svg" alt="Asterisk above title">
                 </div>
             </div>
-        </div>
-    </form>
+            <div class="row">
+                <div class="col">
+                    <h1 class="display-4">Generate a new secure password</h1>
+                    <h3>Our password generator extracts the initial letters from user input, randomizing their
+                        capitalization
+                        for variability. Users can select specific symbols to be included, and numbers are
+                        distributed randomly throughout, bolstering security against brute-force attacks. This method
+                        ensures a
+                        strong password.</h3>
+                </div>
+            </div>
+            <form asp-action="Generator" asp-controller="Generator" method="get"> <!-- elements -->
+                <div class="row gx-5 my-4">
+                    <div class="col">
+                        <div class="row">
+                            <div class="col my-2 my-3">
+                                <div class="input-group input-group-sm mb-3 d-flex justify-content-center">
+                                    <div class="input-group-prepend">
+                                        <label for="inputGroupSelect1">
+                                            <h2>Password Length: </h2>
+                                    </div>
+                                    <select class=" mx-2 custom-select" name="PasswordLength" id="PasswordLength">
+                                        <!-- elements -->
+                                        @for (int i = 12; i <= 128; i++)
+                                        {
+                                            <option>@i</option>
+                                            // elements
+                                        }
+                                        <!-- Razor Tags -->
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col my-1 mx-auto">
+                                <div class="row">
+                                    <div class="col">
+                                        <h2>Mnemomic Device:
+                                        </h2>
+                                        <h3>Please enter more than one word Separated by a space</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col d-flex justify-content-center">
+                                        <h4></h4>
+                                        <input type="text" class="words-input form-control col-sm-8 shadow-sm"
+                                            placeholder="The quick brown fox jumps over the lazy dog" name="Words"
+                                            pattern="^([a-zA-Z]+\s){1,}([a-zA-Z]+)$"
+                                            title="Please enter more than one word separated by a single space. Only alphabetic characters are allowed."
+                                            id="mnemonic-input" required> <!-- elements -->
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col my-2">
+                                        <h4>(Any extra words past 2 less than the password length will be removed)</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 mx-auto">
+                                <div class="include-card card mx-auto my-3 shadow">
+                                    <div class="row">
+                                        <div class="col symbol-checkbox my-2">
+                                            <div class="card-header">
+                                                <h3 class="text-center fw-bold"> Can include: </h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeExclamation" value="true" id="Exclamation"
+                                                            checked>
+                                                        <label class="checkbox-label form-check-label mx-2"
+                                                            for="Exclamation"> !
+                                                        </label> <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input "
+                                                            name="includeQuestion" value="true" id="Question" checked>
+                                                        <label class="form-check-label mx-2" for="Question"> ? </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeAtSymbol" value="true" id="AtSymbol" checked>
+                                                        <label class="form-check-label mx-2" for="AtSymbol"> @($"@")
+                                                            <!-- Razor Tags -->
+                                                        </label> <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includePound" value="true" id="Pound" checked>
+                                                        <label class="form-check-label mx-2" for="Pound"> # </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeDollarSign" value="true" id="DollarSign"
+                                                            checked>
+                                                        <label class="form-check-label mx-2" for="DollarSign"> $
+                                                        </label> <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includePercent" value="true" id="Percent" checked>
+                                                        <label class="form-check-label mx-2" for="Percent"> % </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeCaret" value="true" id="Caret" checked>
+                                                        <label class="form-check-label mx-2" for="Caret"> ^ </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeAndSymbol" value="true" id="AndSymbol" checked>
+                                                        <label class="form-check-label mx-2" for="AndSymbol"> & </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeAsterisk" value="true" id="Asterisk" checked>
+                                                        <label class="form-check-label mx-2" for="Asterisk"> * </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeParenthesis" value="true" id="Parenthesis"
+                                                            checked>
+                                                        <label class="form-check-label mx-2" for="Parenthesis">(
+                                                            )</label> <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeBrackets" value="true" id="Brackets" checked>
+                                                        <label class="form-check-label mx-2" for="Brackets">[ ]</label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeDash" value="true" id="Dash" checked>
+                                                        <label class="form-check-label mx-2" for="Dash"> - </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeUnderscore" value="true" id="Underscore"
+                                                            checked>
+                                                        <label class="form-check-label mx-2" for="Underscore"> _
+                                                        </label> <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeEquals" value="true" id="Equals" checked>
+                                                        <label class="form-check-label mx-2" for="Equals"> = </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includePlus" value="true" id="Plus" checked>
+                                                        <label class="form-check-label mx-2" for="Plus"> + </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeComma" value="true" id="Comma" checked>
+                                                        <label class="form-check-label mx-2" for="Comma"> , </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includePeriod" value="true" id="Period" checked>
+                                                        <label class="form-check-label mx-2" for="Period"> . </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeAngleBrackets" value="true" id="AngleBrackets"
+                                                            checked>
+                                                        <label class="form-check-label mx-2" for="AngleBrackets">
+                                                            <!-- elements -->
+                                                            <>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeColon" value="true" id="Colon" checked>
+                                                        <label class="form-check-label mx-2" for="Colon"> : </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                    <div class="col-md-2 form-check form-check-inline my-2 px-5">
+                                                        <!-- elements -->
+                                                        <input type="checkbox" class="form-check-input"
+                                                            name="includeSemiColon" value="true" id="SemiColon" checked>
+                                                        <label class="form-check-label mx-2" for="SemiColon"> ; </label>
+                                                        <!-- elements -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-</div>
+                        <div class="row">
+                            <div class="col d-flex justify-content-center text-center my-2">
+                                <button type="submit" class="form-submit btn btn-primary shadow-sm">Generate</button>
+                                <!-- elements -->
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col my-2">
+                                @if (Model != null)
+                                    
+
+                                    {
+                                    <div class="password-card card mx-auto shadow"> <!-- Razor Tags -->
+                                        <div class="card-header my-3 text-center">
+                                            <h2 class="fw-bold">Generated Password:</h2>
+                                        </div>
+                                        <div class="card-body text-center">
+                                            <h1 class="fw-bold">@Model.Password</h1> <!-- Razor Tags -->
+                                        </div>
+                                    </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                </form>
+            </div>
+            <div class="col-sm-2"></div>
+        </div>
+    </div>

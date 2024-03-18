@@ -11,53 +11,55 @@ namespace FinalProject.Models
 {
     public class Generate
     {
-        public string Words { get; set; } = "";
-        public int PasswordLength { get; set; } = 8;
+        public string Words { get; set; } = ""; // Properties
+        public int PasswordLength { get; set; } = 12; // Properties
 
-        public string IncludeOthers { get; set; } = "";
-        public List<string> SymbolList { get; set; } = new List<string>();
+        public string IncludeOthers { get; set; } = ""; // Properties
+        public List<string> SymbolList { get; set; } = new List<string>(); // Properties
 
-        public bool IncludeExclamation { get; set; } = true;
+        public bool IncludeExclamation { get; set; } = true; // Properties
 
-        public bool IncludeQuestion { get; set; } = true;
+        public bool IncludeQuestion { get; set; } = true; // Properties
 
-        public bool IncludeAtSymbol { get; set; } = true;
+        public bool IncludeAtSymbol { get; set; } = true; // Properties
 
-        public bool IncludePound { get; set; } = true;
+        public bool IncludePound { get; set; } = true; // Properties
 
-        public bool IncludeDollarSign { get; set; } = true;
+        public bool IncludeDollarSign { get; set; } = true; // Properties
 
-        public bool IncludePercent { get; set; } = true;
+        public bool IncludePercent { get; set; } = true; // Properties
 
-        public bool IncludeCaret { get; set; } = true;
+        public bool IncludeCaret { get; set; } = true; // Properties
 
-        public bool IncludeAndSymbol { get; set; } = true;
+        public bool IncludeAndSymbol { get; set; } = true; // Properties
 
-        public bool IncludeAsterisk { get; set; } = true;
+        public bool IncludeAsterisk { get; set; } = true; // Properties
 
-        public bool IncludeParenthesis { get; set; } = true;
+        public bool IncludeParenthesis { get; set; } = true; // Properties
 
-        public bool IncludeBrackets { get; set; } = true;
+        public bool IncludeBrackets { get; set; } = true; // Properties
 
-        public bool IncludeDash { get; set; } = true;
+        public bool IncludeDash { get; set; } = true; // Properties
 
-        public bool IncludeUnderscore { get; set; } = true;
+        public bool IncludeUnderscore { get; set; } = true; // Properties
 
-        public bool IncludeEquals { get; set; } = true;
+        public bool IncludeEquals { get; set; } = true; // Properties
 
-        public bool IncludePlus { get; set; } = true;
+        public bool IncludePlus { get; set; } = true; // Properties
 
-        public bool IncludeComma { get; set; } = true;
+        public bool IncludeComma { get; set; } = true; // Properties
 
-        public bool IncludePeriod { get; set; } = true;
+        public bool IncludePeriod { get; set; } = true; // Properties
 
-        public bool IncludeColon { get; set; } = true;
+        public bool IncludeAngleBrackets { get; set; } = true; // Properties
 
-        public bool IncludeSemiColon { get; set; } = true;
+        public bool IncludeColon { get; set; } = true; // Properties
 
-        public string? Password { get; set; } = "";
+        public bool IncludeSemiColon { get; set; } = true; // Properties
 
-        public Random random = new Random();
+        public string? Password { get; set; } = ""; // Properties
+
+        public Random random = new Random(); // Properties
 
         public Generate(int passwordLength)
         {
@@ -92,7 +94,7 @@ namespace FinalProject.Models
                             bool includeQuestion, bool includeAtSymbol, bool includePound,
                             bool includeDollarSign, bool includePercent, bool includeCaret, bool includeAndSymbol,
                             bool includeAsterisk, bool includeParenthsis, bool includeBrackets,
-                            bool includeDash, bool includeUnderscore, bool includeEquals, bool includePlus, bool includeComma, bool includePeriod, bool includeColon, bool includeSemiColon)
+                            bool includeDash, bool includeUnderscore, bool includeEquals, bool includePlus, bool includeComma, bool includePeriod, bool includeAngleBrackets, bool includeColon, bool includeSemiColon)
         {
 
             Words = words;
@@ -114,6 +116,7 @@ namespace FinalProject.Models
             IncludePlus = includePlus;
             IncludeComma = includeComma;
             IncludePeriod = includePeriod;
+            IncludeAngleBrackets = includeAngleBrackets;
             IncludeColon = includeColon;
             IncludeSemiColon = includeSemiColon;
             IncludeOthers = AllowedCharacters();
@@ -142,6 +145,7 @@ namespace FinalProject.Models
             if (IncludePlus) SymbolList.Add("+");
             if (IncludeComma) SymbolList.Add(",");
             if (IncludePeriod) SymbolList.Add(".");
+            if (IncludeAngleBrackets) SymbolList.Add("<>");
             if (IncludeColon) SymbolList.Add(":");
             if (IncludeSemiColon) SymbolList.Add(";");
             return string.Join("", SymbolList);
@@ -170,8 +174,32 @@ namespace FinalProject.Models
                 {
                     letter = word[0];
                 }
-
+                
                 Password = Password + letter;
+            }
+            
+            
+            if (!Password.Any(char.IsUpper))
+            {
+                Debug.WriteLine("no uppers");
+                int index = random.Next(Password.Length);
+                string passwordUpper = Password[index].ToString().ToUpper();
+                Debug.WriteLine($"Upper before remove: {Password}");
+                Password = Password.Remove(index, 1);
+                Debug.WriteLine($"Upper After remove: {Password}");
+                Password = Password.Insert(index, passwordUpper);
+                Debug.WriteLine($"Upper After insert: {Password}");
+            }
+            if (!Password.Any(char.IsLower))
+            {
+                Debug.WriteLine("no lowers");
+                int index = random.Next(Password.Length);
+                string passwordLower = Password[index].ToString().ToLower();
+                Debug.WriteLine($"Lower before remove: {Password}");
+                Password = Password.Remove(index, 1);
+                Debug.WriteLine($"Lower After remove: {Password}");
+                Password = Password.Insert(index, passwordLower);
+                Debug.WriteLine($"Lower After insert: {Password}");
             }
             Password = Password.Insert(random.Next(Password.Length), random.Next(0, 10).ToString());
             if (IncludeOthers.Length > 0)
@@ -184,6 +212,21 @@ namespace FinalProject.Models
                 char randomCharacter = characters[random.Next(characters.Length)];
                 int randomPosition = random.Next(Password.Length + 1);
                 Password = Password.Insert(randomPosition, randomCharacter.ToString());
+            }
+            // if (!Password.Any(char.IsDigit) && Password.Length < PasswordLength)
+            // {
+            //     Password = Password.Insert(random.Next(Password.Length), random.Next(0, 10).ToString());
+            // }
+            // else if (!Password.Any(char.IsDigit) && Password.Length == PasswordLength)
+            // {
+            //     var changeDigit = random.Next(0, 10).ToString();
+            //     int randomPosition = random.Next(Password.Length + 1);
+            //     Password = Password.Remove(randomPosition);
+            //     Password = Password.Insert(randomPosition, changeDigit);
+            // }
+            if (!Password.Any(char.IsLower) || !Password.Any(char.IsUpper) || !Password.Any(char.IsDigit))
+            {
+                Debug.WriteLine("Glitch in the matrix ? {Password} ?");
             }
             return Password;
         }

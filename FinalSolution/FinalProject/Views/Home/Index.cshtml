@@ -2,6 +2,61 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Home Page</h1>
+<div class="body-start container-fluid vh-100">
+    <div class="row">
+        <div class="col-sm-2"></div>
+        <div class="col">
+            <div class="row">
+                <div class="col text-center d-flex justify-content-center my-5">
+                    <img class="brand-icon img-fluid" src="~/Img/shield-lock-line-icon.png" alt="Transparent lock symbol next to title">
+                    <h1 class="display-3 fw-bold"> PassMan </h1>
+                </div>
+            </div>
+            <div class="row my-5">
+                <div class="col text-center">
+                    @* <div class="card">
+                        <div class="card-header">
+                            
+                        </div>
+                        <div class="card-body">
+
+                        </div>
+                    </div> *@
+                    <h1 class="display-4">Welcome to PassMan</h1>
+                    <h2>
+                        In today's digital age, protecting your online accounts with strong, unique passwords is more important than ever. With cyber threats on the rise, ensuring the security of your sensitive information is paramount. 
+                    </h2>
+                </div>
+            </div>
+            <div class="row my-5">
+                <div class="col text-center">
+
+                    <h1 class="display-4">You'll need the right tools</h1>
+                    <h2>
+                        Our platform offers two essential tools to help you safeguard your digital identity: a secure password generator and a powerful password manager with built-in password generation capabilities.
+                    </h2>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <a class="btn btn-primary redirect-button" asp-area="" asp-controller="Generator"
+                                    asp-action="Generator">Our Password Generator</a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a class="btn btn-primary redirect-button" asp-area="" asp-controller="PasswordManager"
+                                    asp-action="PasswordManager">Our Password Manager</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-5">
+                <div class="col text-center">
+
+                    <h1 class="display-4">Our Goal</h1>
+                    <h2>
+                        We understand the critical role that passwords play in securing your online presence. Weak or reused passwords are a common target for hackers, leaving your personal and financial information vulnerable to theft and misuse. Our secure password generator empowers you to create strong, complex passwords that are virtually impossible to guess or crack.
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
 </div>
